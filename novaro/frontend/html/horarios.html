@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Horarios | NOVARO'S</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <div class="logo">
+
+            NOVARO'S
+
+            <span id="usuarioHeader">Administrador</span>
+
+        </div>
+
+
+        <button
+            type="button"
+            id="logout"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Cerrar Sesión
+
+        </button>
+
+    </header>
+
+
+
+    <!-- CONTENEDOR PRINCIPAL -->
+
+    <div class="contenedor">
+
+
+        <!-- MENÚ LATERAL -->
+
+        <aside><ul><li><a href="dashboard.html"><i class="fa-solid fa-table-columns"></i>Dashboard</a></li><li><a href="empleados.html"><i class="fa-solid fa-users"></i>Empleados</a></li><li><a href="horarios.html" class="activo"><i class="fa-solid fa-calendar"></i>Horarios</a></li><li><a href="produccion.html"><i class="fa-solid fa-clipboard"></i>Producción</a></li><li><a href="tiempo.html"><i class="fa-solid fa-clock"></i>Control de Tiempo</a></li><li><a href="diasLibres.html"><i class="fa-solid fa-calendar-days"></i>Días Libres</a></li><li><a href="gestion.html"><i class="fa-solid fa-database"></i>Gestión de datos</a></li><li><a href="configuracion.html"><i class="fa-solid fa-gear"></i>Configuración</a></li></ul></aside>
+
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main>
+
+            <h1>
+                Gestión de Horarios
+            </h1>
+
+            <p>
+                Administra los horarios de trabajo de los empleados.
+            </p>
+
+
+
+            <!-- FORMULARIO DE HORARIOS -->
+
+            <section class="formulario">
+
+                <h2 id="tituloFormHorario">
+                    Agregar Horario
+                </h2>
+
+
+                <form id="formHorario">
+
+                    <input
+                        type="hidden"
+                        id="horarioId"
+                        value=""
+                    >
+
+
+                    <div class="campo">
+
+                        <label for="horarioEmpleado">
+                            Empleado
+                        </label>
+
+                        <select
+                            id="horarioEmpleado"
+                            required
+                        >
+
+                            <option value="">
+                                Seleccione un empleado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="campo">
+
+                        <label for="horarioDia">
+                            Día de la semana
+                        </label>
+
+                        <select
+                            id="horarioDia"
+                            required
+                        >
+
+                            <option value="">
+                                Seleccione un día
+                            </option>
+
+                            <option value="Lunes">
+                                Lunes
+                            </option>
+
+                            <option value="Martes">
+                                Martes
+                            </option>
+
+                            <option value="Miércoles">
+                                Miércoles
+                            </option>
+
+                            <option value="Jueves">
+                                Jueves
+                            </option>
+
+                            <option value="Viernes">
+                                Viernes
+                            </option>
+
+                            <option value="Sábado">
+                                Sábado
+                            </option>
+
+                            <option value="Domingo">
+                                Domingo
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="campo">
+
+                        <label for="horarioEsLibre">
+                            ¿Es día libre?
+                        </label>
+
+                        <select id="horarioEsLibre">
+
+                            <option value="no">
+                                No, tiene horario
+                            </option>
+
+                            <option value="si">
+                                Sí, día libre
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="campo">
+
+                        <label for="horarioInicio">
+                            Hora de inicio
+                        </label>
+
+                        <input
+                            type="time"
+                            id="horarioInicio"
+                            value="07:00"
+                        >
+
+                    </div>
+
+
+
+                    <div class="campo">
+
+                        <label for="horarioFin">
+                            Hora de fin
+                        </label>
+
+                        <input
+                            type="time"
+                            id="horarioFin"
+                            value="17:00"
+                        >
+
+                    </div>
+
+
+
+                    <div class="acciones-formulario">
+
+                        <button
+                            type="submit"
+                            id="botonGuardarHorario"
+                        >
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Agregar Horario
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="botonCancelarHorario"
+                            class="btn-editar"
+                            class="oculto"
+                        >
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                            Cancelar edición
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- TABLA DE HORARIOS -->
+
+            <section class="tabla-empleados">
+
+                <h2>
+                    Horarios Registrados
+                </h2>
+
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Empleado</th>
+                                <th>Día</th>
+                                <th>Horario</th>
+                                <th>Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="listaHorarios">
+
+                            <tr>
+
+                                <td colspan="4">
+                                    Cargando horarios...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ARCHIVO PRINCIPAL DEL PROYECTO -->
+
+    <script src="../../main.js"></script>
+
+
+
+    <!-- CONFIGURACIÓN DE LA PÁGINA -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", async function () {
+
+            /*
+             * Cargar empleados/personas para el selector.
+             */
+
+            try {
+
+                if (typeof cargarPersonas === "function") {
+
+                    await cargarPersonas();
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Error cargando personas:",
+                    error
+                );
+
+            }
+
+
+            /*
+             * Cargar operarios si existe la función.
+             */
+
+            try {
+
+                if (typeof cargarOperarios === "function") {
+
+                    await cargarOperarios();
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Error cargando operarios:",
+                    error
+                );
+
+            }
+
+
+            /*
+             * Cargar horarios si existe la función.
+             */
+
+            try {
+
+                if (typeof cargarHorarios === "function") {
+
+                    await cargarHorarios();
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Error cargando horarios:",
+                    error
+                );
+
+            }
+
+
+            /*
+             * Cerrar sesión.
+             */
+
+            const botonLogout =
+                document.getElementById("logout");
+
+            if (botonLogout) {
+
+                botonLogout.addEventListener("click", function () {
+
+                    if (typeof cerrarSesion === "function") {
+
+                        cerrarSesion();
+
+                    } else {
+
+                        window.location.href = "dashboard.html";
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

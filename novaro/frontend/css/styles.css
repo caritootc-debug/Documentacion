@@ -1,0 +1,313 @@
+/*==========================
+    ESTILOS GENERALES
+==========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:linear-gradient(to bottom,#2a0000,#000);
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/*==========================
+    CONTENEDOR
+==========================*/
+
+.contenedor{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/*==========================
+    LOGIN
+==========================*/
+
+.login{
+
+    width:430px;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:40px;
+
+    box-shadow:0px 12px 35px rgba(0,0,0,.35);
+
+}
+
+/*==========================
+    LOGO
+==========================*/
+
+.logo{
+
+    text-align:center;
+
+    color:#e60000;
+
+    font-size:42px;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+.linea{
+
+    width:70px;
+
+    height:4px;
+
+    background:#e60000;
+
+    margin:auto;
+
+    border-radius:5px;
+
+    margin-bottom:25px;
+
+}
+
+/*==========================
+    TITULOS
+==========================*/
+
+.login h2{
+
+    text-align:center;
+
+    margin-bottom:10px;
+
+    color:#111;
+
+}
+
+.login p{
+
+    text-align:center;
+
+    color:#777;
+
+    margin-bottom:30px;
+
+}
+
+/*==========================
+    FORMULARIO
+==========================*/
+
+label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    margin-top:18px;
+
+    font-weight:bold;
+
+    color:#222;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:8px;
+
+    border:1px solid #d9d9d9;
+
+    background:#f7f7f7;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+input:focus{
+
+    border:1px solid red;
+
+}
+
+/*==========================
+    LINK
+==========================*/
+
+.olvido{
+
+    display:block;
+
+    text-align:right;
+
+    color:red;
+
+    text-decoration:none;
+
+    margin-top:12px;
+
+    margin-bottom:25px;
+
+    font-size:14px;
+
+}
+
+.olvido:hover{
+
+    text-decoration:underline;
+
+}
+
+/*==========================
+    BOTON
+==========================*/
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#e60000;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:bold;
+
+}
+
+button:hover{
+
+    background:#b90000;
+
+}
+
+/*==========================
+    REGISTRO
+==========================*/
+
+.registro{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#666;
+
+}
+
+.registro a{
+
+    color:red;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+.registro a:hover{
+
+    text-decoration:underline;
+
+}
+
+/*==========================
+    CREDENCIALES
+==========================*/
+
+.credenciales{
+
+    margin-top:25px;
+
+    background:#f3f3f3;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-size:14px;
+
+    color:#555;
+
+    line-height:22px;
+
+}
+
+.credenciales strong{
+
+    color:#111;
+
+}
+
+/*==========================
+    RESPONSIVE
+==========================*/
+
+@media(max-width:500px){
+
+.login{
+
+    width:95%;
+
+    padding:30px;
+
+}
+
+.logo{
+
+    font-size:34px;
+
+}
+
+}
+/* Ajustes visuales finales del login */
+.separador-credenciales{
+    margin:15px 0;
+    border:0;
+    border-top:1px solid #ddd;
+}
+
+.credenciales{
+    color:#333;
+    line-height:1.5;
+}
+
+.credenciales strong{color:#222;}

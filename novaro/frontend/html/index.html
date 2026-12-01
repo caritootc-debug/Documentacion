@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Novaro's | Iniciar Sesión</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="login">
+
+        <h1 class="logo">NOVARO'S</h1>
+
+        <div class="linea"></div>
+
+        <h2>Iniciar Sesión</h2>
+
+        <p>Ingresa tus credenciales para acceder al sistema</p>
+
+        <form id="loginForm">
+
+            <label for="usuario">Correo o usuario</label>
+
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="admin@novaros.com"
+                autocomplete="username"
+                required>
+
+            <label for="password">Contraseña</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Ingrese su contraseña"
+                autocomplete="current-password"
+                required>
+
+            <a href="#" class="olvido" id="olvidoPassword">
+                ¿Olvidaste tu contraseña?
+            </a>
+
+            <button type="submit">
+                Iniciar Sesión
+            </button>
+
+        </form>
+
+        <div id="mensajeLogin"></div>
+
+     
+
+    </div>
+
+</div>
+
+<!-- Lógica central del sistema -->
+<script src="../../main.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const formulario = document.getElementById("loginForm");
+    const usuarioInput = document.getElementById("usuario");
+    const passwordInput = document.getElementById("password");
+    const mensaje = document.getElementById("mensajeLogin");
+
+    formulario.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const usuarioIngresado = usuarioInput.value.trim();
+        const passwordIngresada = passwordInput.value;
+
+        mensaje.textContent = "Verificando credenciales...";
+        mensaje.style.color = "";
+
+        try {
+
+            /*
+             * Obtenemos todas las personas registradas
+             * en el JSON mediante json-server.
+             */
+            const respuesta = await fetch(
+                "http://localhost:3000/personas"
+            );
+
+            if (!respuesta.ok) {
+                throw new Error("No se pudo conectar con el servidor.");
+            }
+
+            const personas = await respuesta.json();
+
+            /*
+             * Buscamos a la persona por:
+             * - correo (gmail)
+             * - nombre de usuario
+             */
+            const persona = personas.find(function (p) {
+
+                const coincideCorreo =
+                    p.gmail &&
+                    p.gmail.toLowerCase() ===
+                    usuarioIngresado.toLowerCase();
+
+                const coincideUsuario =
+                    p.nombre_usuario &&
+                    p.nombre_usuario.toLowerCase() ===
+                    usuarioIngresado.toLowerCase();
+
+                const coincidePassword =
+                    String(p.contrasena) ===
+                    String(passwordIngresada);
+
+                return (
+                    (coincideCorreo || coincideUsuario) &&
+                    coincidePassword
+                );
+
+            });
+
+            /*
+             * Si no encontramos a la persona,
+             * las credenciales son incorrectas.
+             */
+            if (!persona) {
+
+                mensaje.textContent =
+                    "Usuario o contraseña incorrectos.";
+
+                mensaje.style.color = "red";
+
+                return;
+            }
+
+            /*
+             * Guardamos la persona que inició sesión.
+             * main.js podrá utilizar esta información
+             * para identificar al empleado.
+             */
+            localStorage.setItem(
+                "usuario",
+                JSON.stringify(persona)
+            );
+
+            localStorage.setItem(
+                "persona",
+                JSON.stringify(persona)
+            );
+
+            /*
+             * También guardamos el usuario en sessionStorage.
+             */
+            sessionStorage.setItem(
+                "usuario",
+                JSON.stringify(persona)
+            );
+
+            /*
+             * Verificamos el estado de la cuenta.
+             */
+            if (
+                persona.estado !== undefined &&
+                persona.estado !== null &&
+                String(persona.estado).toLowerCase() === "inactivo"
+            ) {
+
+                mensaje.textContent =
+                    "Esta cuenta se encuentra inactiva.";
+
+                mensaje.style.color = "red";
+
+                localStorage.removeItem("usuario");
+                localStorage.removeItem("persona");
+                sessionStorage.removeItem("usuario");
+
+                return;
+            }
+
+            /*
+             * ==================================================
+             * DETERMINAR EL CARGO
+             * ==================================================
+             *
+             * id_rol viene directamente del JSON.
+             *
+             * En este punto usamos:
+             *
+             * 1 = Administrador
+             * 2 = Empleado
+             *
+             * Si en tu JSON los números están invertidos,
+             * solo se cambian estas dos condiciones.
+             */
+
+            const rol = Number(persona.id_rol);
+
+            mensaje.textContent =
+                "Inicio de sesión correcto. Redirigiendo...";
+
+            mensaje.style.color = "green";
+
+            /*
+             * ADMINISTRADOR
+             */
+            if (rol === 1) {
+
+                setTimeout(function () {
+
+                    window.location.href =
+                        "dashboard.html";
+
+                }, 300);
+
+                return;
+            }
+
+            /*
+             * EMPLEADO
+             */
+            if (rol === 2) {
+
+                /*
+                 * Intentamos encontrar el operario
+                 * correspondiente a esta persona.
+                 */
+                try {
+
+                    const respuestaOperarios =
+                        await fetch(
+                            "http://localhost:3000/operario"
+                        );
+
+                    if (respuestaOperarios.ok) {
+
+                        const operarios =
+                            await respuestaOperarios.json();
+
+                        /*
+                         * Primero intentamos relacionarlo
+                         * mediante el documento.
+                         */
+                        let operario = operarios.find(function (o) {
+
+                            return (
+                                persona.documento &&
+                                o.documento &&
+                                String(o.documento) ===
+                                String(persona.documento)
+                            );
+
+                        });
+
+                        /*
+                         * Si no coincide por documento,
+                         * intentamos mediante el ID.
+                         */
+                        if (!operario) {
+
+                            operario = operarios.find(function (o) {
+
+                                return (
+                                    String(o.id) ===
+                                    String(persona.id)
+                                );
+
+                            });
+
+                        }
+
+                        /*
+                         * Guardamos el operario para que
+                         * las páginas del empleado puedan
+                         * identificarlo.
+                         */
+                        if (operario) {
+
+                            localStorage.setItem(
+                                "empleado",
+                                JSON.stringify(operario)
+                            );
+
+                            localStorage.setItem(
+                                "operario",
+                                JSON.stringify(operario)
+                            );
+
+                            sessionStorage.setItem(
+                                "empleado",
+                                JSON.stringify(operario)
+                            );
+
+                        }
+
+                    }
+
+                } catch (error) {
+
+                    console.warn(
+                        "No se pudo obtener el operario:",
+                        error
+                    );
+
+                }
+
+                setTimeout(function () {
+
+                    window.location.href =
+                        "../empleado/dashboard.html";
+
+                }, 300);
+
+                return;
+            }
+
+            /*
+             * Si aparece un id_rol diferente de los
+             * que hemos configurado.
+             */
+            mensaje.textContent =
+                "El cargo de esta persona no está configurado.";
+
+            mensaje.style.color = "red";
+
+        } catch (error) {
+
+            console.error(error);
+
+            mensaje.textContent =
+                "No se pudo conectar con el servidor. " +
+                "Verifica que JSON Server esté ejecutándose.";
+
+            mensaje.style.color = "red";
+
+        }
+
+    });
+
+    /*
+     * Evitamos que los enlaces sin funcionalidad
+     * recarguen la página.
+     */
+    document
+        .getElementById("olvidoPassword")
+        .addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            alert(
+                "La recuperación de contraseña todavía no está configurada."
+            );
+
+        });
+
+   
+});
+
+</script>
+
+</body>
+</html>

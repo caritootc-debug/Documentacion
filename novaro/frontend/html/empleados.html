@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Empleados | NOVARO'S</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="topbar">
+        <div class="logo">
+            NOVARO'S
+        </div>
+
+        <div class="usuario-header">
+            <i class="fa-solid fa-user"></i>
+            <span id="usuarioHeader">Administrador</span>
+
+            <button
+                type="button"
+                id="logout"
+                class="btn-logout"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Cerrar sesión
+            </button>
+        </div>
+    </header>
+
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="contenedor-principal">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+
+            <nav class="menu">
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+
+                <a href="empleados.html" class="activo">
+                    <i class="fa-solid fa-users"></i>
+                    Empleados
+                </a>
+
+                <a href="horarios.html">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Horarios
+                </a>
+
+                <a href="produccion.html">
+                    <i class="fa-solid fa-industry"></i>
+                    Producción
+                </a>
+
+                <a href="tiempo.html">
+                    <i class="fa-solid fa-clock"></i>
+                    Control de tiempo
+                </a>
+
+                <a href="diasLibres.html">
+                    <i class="fa-solid fa-umbrella-beach"></i>
+                    Días libres
+                </a>
+
+                <a href="configuracion.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Configuración
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- CONTENIDO -->
+        <main class="contenido">
+
+            <div class="titulo-pagina">
+                <h1>
+                    <i class="fa-solid fa-users"></i>
+                    Gestión de empleados
+                </h1>
+
+                <p>
+                    Registra, consulta, actualiza y elimina la información de las personas y operarios.
+                </p>
+            </div>
+
+
+            <!-- FORMULARIO DE PERSONAS -->
+            <section class="tarjeta formulario">
+
+                <div class="encabezado-seccion">
+                    <h2 id="tituloFormEmpleado">
+                        Registrar Persona
+                    </h2>
+                </div>
+
+                <form id="formPersona">
+
+                    <input
+                        type="hidden"
+                        id="persona-id"
+                        value=""
+                    >
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+                            <label for="persona-documento">
+                                Documento
+                            </label>
+
+                            <input
+                                type="text"
+                                id="persona-documento"
+                                name="documento"
+                                placeholder="Ingrese el documento"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-nombres">
+                                Nombres
+                            </label>
+
+                            <input
+                                type="text"
+                                id="persona-nombres"
+                                name="nombres"
+                                placeholder="Ingrese los nombres"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-apellidos">
+                                Apellidos
+                            </label>
+
+                            <input
+                                type="text"
+                                id="persona-apellidos"
+                                name="apellidos"
+                                placeholder="Ingrese los apellidos"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-estado">
+                                Estado
+                            </label>
+
+                            <select
+                                id="persona-estado"
+                                name="estado"
+                                required
+                            >
+                                <option value="">
+                                    Seleccione un estado
+                                </option>
+
+                                <option value="Activo">
+                                    Activo
+                                </option>
+
+                                <option value="Inactivo">
+                                    Inactivo
+                                </option>
+                            </select>
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-telefono">
+                                Teléfono
+                            </label>
+
+                            <input
+                                type="text"
+                                id="persona-telefono"
+                                name="telefono"
+                                placeholder="Ingrese el teléfono"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-genero">
+                                Género
+                            </label>
+
+                            <select
+                                id="persona-genero"
+                                name="genero"
+                                required
+                            >
+                                <option value="">
+                                    Seleccione un género
+                                </option>
+
+                                <option value="Masculino">
+                                    Masculino
+                                </option>
+
+                                <option value="Femenino">
+                                    Femenino
+                                </option>
+
+                                <option value="Otro">
+                                    Otro
+                                </option>
+                            </select>
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-rol">
+                                ID del rol
+                            </label>
+
+                            <input
+                                type="number"
+                                id="persona-rol"
+                                name="id_rol"
+                                placeholder="Ejemplo: 1"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-gmail">
+                                Correo electrónico
+                            </label>
+
+                            <input
+                                type="email"
+                                id="persona-gmail"
+                                name="gmail"
+                                placeholder="correo@ejemplo.com"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-usuario">
+                                Nombre de usuario
+                            </label>
+
+                            <input
+                                type="text"
+                                id="persona-usuario"
+                                name="nombre_usuario"
+                                placeholder="Ingrese el usuario"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="campo">
+                            <label for="persona-tipo-documento">
+                                ID tipo de documento
+                            </label>
+
+                            <input
+                                type="number"
+                                id="persona-tipo-documento"
+                                name="id_tipo_documento"
+                                placeholder="Ejemplo: 1"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="botones-formulario">
+
+                        <button
+                            type="submit"
+                            id="botonGuardarEmpleado"
+                            class="btn btn-principal"
+                        >
+                            <i class="fa-solid fa-save"></i>
+                            Registrar Persona
+                        </button>
+
+                        <button
+                            type="button"
+                            id="botonCancelarEdicion"
+                            class="btn btn-secundario"
+                            style="display: none;"
+                        >
+                            <i class="fa-solid fa-xmark"></i>
+                            Cancelar edición
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- TABLA DE PERSONAS -->
+            <section class="tarjeta">
+
+                <div class="encabezado-seccion">
+                    <h2>
+                        <i class="fa-solid fa-address-card"></i>
+                        Personas registradas
+                    </h2>
+                </div>
+
+                <div class="tabla-contenedor">
+
+                    <table class="tabla">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Documento</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Estado</th>
+                                <th>Teléfono</th>
+                                <th>Género</th>
+                                <th>ID Rol</th>
+                                <th>Correo</th>
+                                <th>Usuario</th>
+                                <th>ID Tipo Documento</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-personas">
+
+                            <tr>
+                                <td colspan="12">
+                                    Cargando personas...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- TABLA DE OPERARIOS -->
+            <section class="tarjeta">
+
+                <div class="encabezado-seccion">
+                    <h2>
+                        <i class="fa-solid fa-user-gear"></i>
+                        Operarios registrados
+                    </h2>
+                </div>
+
+                <div class="tabla-contenedor">
+
+                    <table class="tabla">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Documento</th>
+                                <th>Teléfono</th>
+                                <th>Estado</th>
+                                <th>Fecha de ingreso</th>
+                                <th>Fecha de salida</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-operarios">
+
+                            <tr>
+                                <td colspan="9">
+                                    Cargando operarios...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- MAIN.JS -->
+    <script src="../../main.js"></script>
+
+
+    <!-- FUNCIONES PROPIAS DE ESTA PÁGINA -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const formularioPersona =
+                document.getElementById("formPersona");
+
+            const campoId =
+                document.getElementById("persona-id");
+
+            const tituloFormulario =
+                document.getElementById("tituloFormEmpleado");
+
+            const botonGuardar =
+                document.getElementById("botonGuardarEmpleado");
+
+            const botonCancelar =
+                document.getElementById("botonCancelarEdicion");
+
+
+            /*
+             * Cargar información al abrir la página.
+             */
+            if (typeof cargarPersonas === "function") {
+                cargarPersonas();
+            }
+
+            if (typeof cargarOperarios === "function") {
+                cargarOperarios();
+            }
+
+
+            /*
+             * Registrar o actualizar una persona.
+             */
+            formularioPersona.addEventListener("submit", async function (evento) {
+
+                evento.preventDefault();
+
+                const persona = {
+
+                    documento:
+                        document.getElementById("persona-documento").value.trim(),
+
+                    nombres:
+                        document.getElementById("persona-nombres").value.trim(),
+
+                    apellidos:
+                        document.getElementById("persona-apellidos").value.trim(),
+
+                    estado:
+                        document.getElementById("persona-estado").value,
+
+                    telefono:
+                        document.getElementById("persona-telefono").value.trim(),
+
+                    genero:
+                        document.getElementById("persona-genero").value,
+
+                    id_rol:
+                        Number(document.getElementById("persona-rol").value),
+
+                    gmail:
+                        document.getElementById("persona-gmail").value.trim(),
+
+                    nombre_usuario:
+                        document.getElementById("persona-usuario").value.trim(),
+
+                    id_tipo_documento:
+                        Number(
+                            document.getElementById("persona-tipo-documento").value
+                        )
+
+                };
+
+
+                const id = campoId.value;
+
+
+                try {
+
+                    if (id) {
+
+                        if (typeof actualizarPersona === "function") {
+
+                            await actualizarPersona(id, persona);
+
+                            alert("Persona actualizada correctamente.");
+
+                        } else {
+
+                            alert("La función actualizarPersona no existe en main.js.");
+
+                            return;
+
+                        }
+
+                    } else {
+
+                        if (typeof crearPersona === "function") {
+
+                            await crearPersona(persona);
+
+                            alert("Persona registrada correctamente.");
+
+                        } else {
+
+                            alert("La función crearPersona no existe en main.js.");
+
+                            return;
+
+                        }
+
+                    }
+
+
+                    limpiarFormularioPersona();
+
+
+                    if (typeof cargarPersonas === "function") {
+                        await cargarPersonas();
+                    }
+
+                } catch (error) {
+
+                    console.error("Error guardando persona:", error);
+
+                    alert(
+                        "No se pudo guardar la persona. Revisa la consola del navegador."
+                    );
+
+                }
+
+            });
+
+
+            /*
+             * Cancelar edición.
+             */
+            botonCancelar.addEventListener("click", function () {
+
+                limpiarFormularioPersona();
+
+            });
+
+
+            /*
+             * Limpiar formulario.
+             */
+            function limpiarFormularioPersona() {
+
+                formularioPersona.reset();
+
+                campoId.value = "";
+
+                tituloFormulario.textContent = "Registrar Persona";
+
+                botonGuardar.innerHTML =
+                    '<i class="fa-solid fa-save"></i> Registrar Persona';
+
+                botonCancelar.style.display = "none";
+
+            }
+
+
+            /*
+             * Cerrar sesión si existe la función.
+             */
+            const botonLogout =
+                document.getElementById("logout");
+
+            if (botonLogout) {
+
+                botonLogout.addEventListener("click", function () {
+
+                    if (typeof cerrarSesion === "function") {
+
+                        cerrarSesion();
+
+                    } else {
+
+                        window.location.href = "dashboard.html";
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

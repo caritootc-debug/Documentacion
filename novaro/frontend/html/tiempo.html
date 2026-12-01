@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Control de Tiempo | NOVARO'S</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <div class="logo">
+
+            NOVARO'S
+
+            <span id="usuarioHeader">Administrador</span>
+
+        </div>
+
+        <button
+            type="button"
+            id="logout"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Cerrar Sesión
+
+        </button>
+
+    </header>
+
+
+    <!-- CONTENEDOR PRINCIPAL -->
+
+    <div class="contenedor">
+
+
+        <!-- MENÚ LATERAL -->
+
+        <aside><ul><li><a href="dashboard.html"><i class="fa-solid fa-table-columns"></i>Dashboard</a></li><li><a href="empleados.html"><i class="fa-solid fa-users"></i>Empleados</a></li><li><a href="horarios.html"><i class="fa-solid fa-calendar"></i>Horarios</a></li><li><a href="produccion.html"><i class="fa-solid fa-clipboard"></i>Producción</a></li><li><a href="tiempo.html" class="activo"><i class="fa-solid fa-clock"></i>Control de Tiempo</a></li><li><a href="diasLibres.html"><i class="fa-solid fa-calendar-days"></i>Días Libres</a></li><li><a href="gestion.html"><i class="fa-solid fa-database"></i>Gestión de datos</a></li><li><a href="configuracion.html"><i class="fa-solid fa-gear"></i>Configuración</a></li></ul></aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main>
+
+            <h1>
+                Control de Tiempo
+            </h1>
+
+            <p>
+                Registra y consulta la entrada y salida de los empleados.
+            </p>
+
+
+            <!-- FORMULARIO DE CONTROL DE TIEMPO -->
+
+            <section class="formulario">
+
+                <h2 id="tituloFormTiempo">
+                    Registrar Jornada
+                </h2>
+
+                <form id="formTiempo">
+
+                    <input
+                        type="hidden"
+                        id="tiempoId"
+                        value=""
+                    >
+
+                    <div class="campo">
+
+                        <label for="tiempoEmpleado">
+                            Empleado
+                        </label>
+
+                        <select
+                            id="tiempoEmpleado"
+                            required
+                        >
+
+                            <option value="">
+                                Seleccione un empleado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="tiempoFecha">
+                            Fecha
+                        </label>
+
+                        <input
+                            type="date"
+                            id="tiempoFecha"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="tiempoEntrada">
+                            Hora de entrada
+                        </label>
+
+                        <input
+                            type="time"
+                            id="tiempoEntrada"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="tiempoSalida">
+                            Hora de salida
+                        </label>
+
+                        <input
+                            type="time"
+                            id="tiempoSalida"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="tiempoEstado">
+                            Estado
+                        </label>
+
+                        <select
+                            id="tiempoEstado"
+                            required
+                        >
+
+                            <option value="Presente">
+                                Presente
+                            </option>
+
+                            <option value="Ausente">
+                                Ausente
+                            </option>
+
+                            <option value="Permiso">
+                                Permiso
+                            </option>
+
+                            <option value="Incapacidad">
+                                Incapacidad
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="acciones-formulario">
+
+                        <button
+                            type="submit"
+                            id="botonGuardarTiempo"
+                        >
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Registrar Jornada
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="botonCancelarTiempo"
+                            class="btn-editar"
+                            class="oculto"
+                        >
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                            Cancelar edición
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- TABLA DE CONTROL DE TIEMPO -->
+
+            <section class="tabla-empleados">
+
+                <h2>
+                    Registros de Tiempo
+                </h2>
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Empleado</th>
+                                <th>Fecha</th>
+                                <th>Entrada</th>
+                                <th>Salida</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaTiempos">
+
+                            <tr>
+
+                                <td colspan="6">
+                                    Cargando registros de tiempo...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ARCHIVO PRINCIPAL DEL PROYECTO -->
+
+    <script src="../../main.js"></script>
+
+
+    <!-- CONFIGURACIÓN DE LA PÁGINA -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", async function () {
+
+            /*
+             * Cargar personas para el selector de empleados.
+             */
+
+            try {
+
+                if (typeof cargarPersonas === "function") {
+
+                    await cargarPersonas();
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Error cargando personas:",
+                    error
+                );
+
+            }
+
+
+            /*
+             * Cargar operarios si existe la función.
+             */
+
+            try {
+
+                if (typeof cargarOperarios === "function") {
+
+                    await cargarOperarios();
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Error cargando operarios:",
+                    error
+                );
+
+            }
+
+
+            /*
+             * Cargar registros de tiempo si existe la función.
+             */
+
+            try {
+
+                if (typeof cargarTiempos === "function") {
+
+                    await cargarTiempos();
+
+                } else if (typeof cargarControlTiempo === "function") {
+
+                    await cargarControlTiempo();
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Error cargando registros de tiempo:",
+                    error
+                );
+
+            }
+
+
+            /*
+             * Cerrar sesión.
+             */
+
+            const botonLogout =
+                document.getElementById("logout");
+
+            if (botonLogout) {
+
+                botonLogout.addEventListener("click", function () {
+
+                    if (typeof cerrarSesion === "function") {
+
+                        cerrarSesion();
+
+                    } else {
+
+                        window.location.href = "dashboard.html";
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

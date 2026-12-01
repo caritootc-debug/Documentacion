@@ -1,0 +1,483 @@
+/*==========================
+BOTONES
+==========================*/
+
+.botones-asistencia{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:30px;
+    margin-bottom:35px;
+
+}
+
+.botones-asistencia button{
+
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+
+}
+
+.botones-asistencia button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.btn-verde{
+
+    background:#27ae60;
+
+}
+
+.btn-amarillo{
+
+    background:#f39c12;
+
+}
+
+.btn-azul{
+
+    background:#3498db;
+
+}
+
+.btn-rojo{
+
+    background:#e60000;
+
+}
+
+/*==========================
+TABLA
+==========================*/
+
+.tabla-asistencia{
+
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.tabla-asistencia h2{
+
+    margin-bottom:20px;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+table th{
+
+    background:#1f1f1f;
+    color:white;
+    padding:15px;
+
+}
+
+table td{
+
+    padding:15px;
+    border-bottom:1px solid #ececec;
+    text-align:center;
+
+}
+
+table tr:hover{
+
+    background:#f6f6f6;
+
+}
+
+/*=========================
+HORARIOS
+=========================*/
+
+.horarios{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+margin-bottom:35px;
+
+}
+
+.turno{
+
+background:white;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+text-align:center;
+
+border-left:6px solid #e60000;
+
+}
+
+.turno h3{
+
+margin-bottom:15px;
+
+color:#222;
+
+}
+
+.turno p{
+
+font-size:18px;
+
+font-weight:bold;
+
+color:#666;
+
+}
+
+.descanso{
+
+border-left:6px solid #27ae60;
+
+}
+
+select,
+textarea{
+
+width:100%;
+
+padding:14px;
+
+border:1px solid #ddd;
+
+border-radius:8px;
+
+margin-top:8px;
+
+margin-bottom:20px;
+
+font-size:15px;
+
+resize:none;
+
+}
+
+.panel button{
+
+margin-top:10px;
+
+}
+
+/*==========================
+KANBAN
+==========================*/
+
+.kanban{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.columna{
+
+background:#ffffff;
+
+padding:20px;
+
+border-radius:15px;
+
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+min-height:550px;
+
+}
+
+.columna h2{
+
+text-align:center;
+
+margin-bottom:20px;
+
+color:#1f1f1f;
+
+}
+
+.tarea{
+
+background:#f8f8f8;
+
+border-radius:12px;
+
+padding:18px;
+
+margin-bottom:18px;
+
+box-shadow:0 2px 6px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.tarea:hover{
+
+transform:translateY(-4px);
+
+}
+
+.tarea h3{
+
+font-size:16px;
+
+margin-bottom:10px;
+
+}
+
+.tarea p{
+
+font-size:14px;
+
+color:#666;
+
+margin-bottom:15px;
+
+}
+
+.tarea button{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+border-radius:8px;
+
+background:#e60000;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+.prioridad-alta{
+
+border-left:6px solid #e60000;
+
+}
+
+.prioridad-media{
+
+border-left:6px solid #f39c12;
+
+}
+
+.prioridad-baja{
+
+border-left:6px solid #3498db;
+
+}
+
+.completada{
+
+border-left:6px solid #27ae60;
+
+}
+
+@media(max-width:1200px){
+
+.kanban{
+
+grid-template-columns:1fr 1fr;
+
+}
+
+}
+
+@media(max-width:700px){
+
+.kanban{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/*=========================
+PERFIL
+=========================*/
+
+.perfil{
+
+display:grid;
+
+grid-template-columns:300px 1fr;
+
+gap:30px;
+
+margin-top:30px;
+
+}
+
+.foto{
+
+background:white;
+
+padding:35px;
+
+border-radius:15px;
+
+text-align:center;
+
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.foto i{
+
+font-size:110px;
+
+color:#e60000;
+
+margin-bottom:20px;
+
+}
+
+.foto h2{
+
+margin-bottom:10px;
+
+}
+
+.foto p{
+
+color:#777;
+
+}
+
+.datos{
+
+background:white;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.campo{
+
+margin-bottom:20px;
+
+}
+
+.campo label{
+
+display:block;
+
+font-weight:bold;
+
+margin-bottom:8px;
+
+}
+
+.campo input{
+
+width:100%;
+
+padding:14px;
+
+border-radius:8px;
+
+border:1px solid #ddd;
+
+background:#f7f7f7;
+
+}
+
+.botones-perfil{
+
+display:flex;
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.botones-perfil button{
+
+flex:1;
+
+padding:16px;
+
+border:none;
+
+border-radius:10px;
+
+color:white;
+
+cursor:pointer;
+
+font-size:16px;
+
+font-weight:bold;
+
+}
+
+.guardar{
+
+background:#27ae60;
+
+}
+
+.clave{
+
+background:#e60000;
+
+}
+
+@media(max-width:900px){
+
+.perfil{
+
+grid-template-columns:1fr;
+
+}
+
+.botones-perfil{
+
+flex-direction:column;
+
+}
+
+}

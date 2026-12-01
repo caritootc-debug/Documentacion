@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Configuración | NOVARO'S</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="topbar-admin">
+
+        <div class="logo">NOVARO'S</div>
+
+        <div class="usuario-header">
+            <i class="fa-solid fa-user"></i>
+            <span id="usuarioHeader">Administrador</span>
+        </div>
+
+        <button type="button" id="logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Cerrar Sesión
+        </button>
+
+    </header>
+
+
+    <!-- CONTENEDOR PRINCIPAL -->
+
+    <div class="contenedor">
+
+
+        <!-- MENÚ LATERAL -->
+
+        <aside><ul><li><a href="dashboard.html"><i class="fa-solid fa-table-columns"></i>Dashboard</a></li><li><a href="empleados.html"><i class="fa-solid fa-users"></i>Empleados</a></li><li><a href="horarios.html"><i class="fa-solid fa-calendar"></i>Horarios</a></li><li><a href="produccion.html"><i class="fa-solid fa-clipboard"></i>Producción</a></li><li><a href="tiempo.html"><i class="fa-solid fa-clock"></i>Control de Tiempo</a></li><li><a href="diasLibres.html"><i class="fa-solid fa-calendar-days"></i>Días Libres</a></li><li><a href="gestion.html"><i class="fa-solid fa-database"></i>Gestión de datos</a></li><li><a href="configuracion.html" class="activo"><i class="fa-solid fa-gear"></i>Configuración</a></li></ul></aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main>
+
+            <h1>
+                Configuración
+            </h1>
+
+            <div class="panel panel-separado">
+                <h2>Roles y tipos de documento</h2>
+                <p>Edita los roles y tipos de documento usados por los empleados.</p>
+                <a href="configuracionDatos.html"><button type="button">Administrar roles y documentos</button></a>
+            </div>
+
+            <p>
+                Administra la configuración general del sistema.
+            </p>
+
+
+            <!-- DATOS DE LA EMPRESA -->
+
+            <div class="panel">
+
+                <h2>
+                    Datos de la Empresa
+                </h2>
+
+                <p>
+                    <strong>Empresa:</strong>
+                    <span id="datoEmpresa">NOVARO'S</span>
+                </p>
+
+                <p>
+                    <strong>Administrador:</strong>
+                    <span id="datoAdministrador">—</span>
+                </p>
+
+                <p>
+                    <strong>Rol:</strong>
+                    <span id="datoRol">—</span>
+                </p>
+
+
+                <button
+                    type="button"
+                    class="separado"
+                    id="botonEditarInfo"
+                >
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Editar Información
+
+                </button>
+
+
+                <form
+                    id="formEmpresa"
+                    class="oculto separado"
+                >
+
+                    <div class="campo">
+
+                        <label for="nombreEmpresa">
+                            Nombre de la empresa
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombreEmpresa"
+                            required
+                            maxlength="150"
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="botonGuardarEmpresa"
+                    >
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Guardar
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="botonCancelarEmpresa"
+                        class="btn-limpiar"
+                    >
+
+                        Cancelar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SEGURIDAD -->
+
+            <div
+                class="panel separado"
+            >
+
+                <h2>
+                    Seguridad
+                </h2>
+
+
+                <button
+                    type="button"
+                    id="botonMostrarCambioPassword"
+                >
+
+                    <i class="fa-solid fa-key"></i>
+
+                    Cambiar Contraseña
+
+                </button>
+
+
+                <form
+                    id="formPassword"
+                    class="oculto separado"
+                >
+
+                    <div class="campo">
+
+                        <label for="passwordActual">
+                            Contraseña actual
+                        </label>
+
+                        <input
+                            type="password"
+                            id="passwordActual"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="passwordNueva">
+                            Nueva contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="passwordNueva"
+                            required
+                            minlength="6"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="passwordConfirmar">
+                            Confirmar nueva contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="passwordConfirmar"
+                            required
+                            minlength="6"
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="botonGuardarPassword"
+                    >
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Actualizar Contraseña
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="botonCancelarPassword"
+                        class="btn-limpiar"
+                    >
+
+                        Cancelar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ARCHIVO PRINCIPAL DEL PROYECTO -->
+
+    <script src="../../main.js"></script>
+
+
+    <!-- CONFIGURACIÓN DE LA PÁGINA -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /*
+             * Mostrar información guardada del usuario.
+             */
+
+            const usuarioGuardado =
+                localStorage.getItem("usuario");
+
+            const rolGuardado =
+                localStorage.getItem("rol");
+
+            const datoAdministrador =
+                document.getElementById("datoAdministrador");
+
+            const datoRol =
+                document.getElementById("datoRol");
+
+            const usuarioHeader =
+                document.getElementById("usuarioHeader");
+
+            if (usuarioGuardado) {
+
+                let datosUsuario;
+
+                try {
+                    datosUsuario = JSON.parse(usuarioGuardado);
+                } catch (error) {
+                    datosUsuario = { nombres: usuarioGuardado };
+                }
+
+                const nombreVisible =
+                    [datosUsuario.nombres, datosUsuario.apellidos]
+                        .filter(Boolean)
+                        .join(" ") ||
+                    datosUsuario.nombre_usuario ||
+                    "Administrador";
+
+                if (datoAdministrador) {
+                    datoAdministrador.textContent = nombreVisible;
+                }
+
+                if (usuarioHeader) {
+                    usuarioHeader.textContent = "Administrador";
+                }
+
+            }
+
+            if (rolGuardado && datoRol) {
+
+                datoRol.textContent =
+                    rolGuardado;
+
+            }
+
+
+            /*
+             * Editar información de la empresa.
+             */
+
+            const botonEditarInfo =
+                document.getElementById(
+                    "botonEditarInfo"
+                );
+
+            const formEmpresa =
+                document.getElementById(
+                    "formEmpresa"
+                );
+
+            const botonCancelarEmpresa =
+                document.getElementById(
+                    "botonCancelarEmpresa"
+                );
+
+            const nombreEmpresa =
+                document.getElementById(
+                    "nombreEmpresa"
+                );
+
+            const datoEmpresa =
+                document.getElementById(
+                    "datoEmpresa"
+                );
+
+            if (botonEditarInfo && formEmpresa) {
+
+                botonEditarInfo.addEventListener(
+                    "click",
+                    function () {
+
+                        formEmpresa.style.display =
+                            "block";
+
+                        botonEditarInfo.style.display =
+                            "none";
+
+                        if (nombreEmpresa && datoEmpresa) {
+
+                            nombreEmpresa.value =
+                                datoEmpresa.textContent;
+
+                        }
+
+                    }
+                );
+
+            }
+
+            if (
+                botonCancelarEmpresa &&
+                formEmpresa &&
+                botonEditarInfo
+            ) {
+
+                botonCancelarEmpresa.addEventListener(
+                    "click",
+                    function () {
+
+                        formEmpresa.style.display =
+                            "none";
+
+                        botonEditarInfo.style.display =
+                            "inline-block";
+
+                    }
+                );
+
+            }
+
+            if (formEmpresa) {
+
+                formEmpresa.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        if (
+                            nombreEmpresa &&
+                            datoEmpresa
+                        ) {
+
+                            datoEmpresa.textContent =
+                                nombreEmpresa.value;
+
+                            localStorage.setItem(
+                                "nombreEmpresa",
+                                nombreEmpresa.value
+                            );
+
+                        }
+
+                        formEmpresa.style.display =
+                            "none";
+
+                        if (botonEditarInfo) {
+
+                            botonEditarInfo.style.display =
+                                "inline-block";
+
+                        }
+
+                        alert(
+                            "Información de la empresa actualizada correctamente."
+                        );
+
+                    }
+                );
+
+            }
+
+
+            /*
+             * Cargar nombre de empresa guardado.
+             */
+
+            const empresaGuardada =
+                localStorage.getItem(
+                    "nombreEmpresa"
+                );
+
+            if (empresaGuardada && datoEmpresa) {
+
+                datoEmpresa.textContent =
+                    empresaGuardada;
+
+            }
+
+
+            /*
+             * Mostrar formulario de cambio de contraseña.
+             */
+
+            const botonMostrarPassword =
+                document.getElementById(
+                    "botonMostrarCambioPassword"
+                );
+
+            const formPassword =
+                document.getElementById(
+                    "formPassword"
+                );
+
+            const botonCancelarPassword =
+                document.getElementById(
+                    "botonCancelarPassword"
+                );
+
+            if (
+                botonMostrarPassword &&
+                formPassword
+            ) {
+
+                botonMostrarPassword.addEventListener(
+                    "click",
+                    function () {
+
+                        formPassword.style.display =
+                            "block";
+
+                        botonMostrarPassword.style.display =
+                            "none";
+
+                    }
+                );
+
+            }
+
+
+            if (
+                botonCancelarPassword &&
+                formPassword &&
+                botonMostrarPassword
+            ) {
+
+                botonCancelarPassword.addEventListener(
+                    "click",
+                    function () {
+
+                        formPassword.reset();
+
+                        formPassword.style.display =
+                            "none";
+
+                        botonMostrarPassword.style.display =
+                            "inline-block";
+
+                    }
+                );
+
+            }
+
+
+            /*
+             * Validar cambio de contraseña.
+             */
+
+            if (formPassword) {
+
+                formPassword.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        const passwordActual =
+                            document.getElementById(
+                                "passwordActual"
+                            ).value;
+
+                        const passwordNueva =
+                            document.getElementById(
+                                "passwordNueva"
+                            ).value;
+
+                        const passwordConfirmar =
+                            document.getElementById(
+                                "passwordConfirmar"
+                            ).value;
+
+                        if (
+                            passwordNueva !==
+                            passwordConfirmar
+                        ) {
+
+                            alert(
+                                "Las contraseñas nuevas no coinciden."
+                            );
+
+                            return;
+
+                        }
+
+                        if (
+                            passwordNueva.length < 6
+                        ) {
+
+                            alert(
+                                "La nueva contraseña debe tener mínimo 6 caracteres."
+                            );
+
+                            return;
+
+                        }
+
+                        /*
+                         * Esta validación es local.
+                         * El cambio real dependerá de la
+                         * estructura de usuarios en main.js.
+                         */
+
+                        if (!passwordActual) {
+
+                            alert(
+                                "Ingrese la contraseña actual."
+                            );
+
+                            return;
+
+                        }
+
+                        alert(
+                            "Solicitud de cambio de contraseña validada correctamente."
+                        );
+
+                        formPassword.reset();
+
+                        formPassword.style.display =
+                            "none";
+
+                        if (botonMostrarPassword) {
+
+                            botonMostrarPassword.style.display =
+                                "inline-block";
+
+                        }
+
+                    }
+                );
+
+            }
+
+
+            /*
+             * Cerrar sesión.
+             */
+
+            const botonLogout =
+                document.getElementById("logout");
+
+            if (botonLogout) {
+
+                botonLogout.addEventListener(
+                    "click",
+                    function () {
+
+                        if (
+                            typeof cerrarSesion === "function"
+                        ) {
+
+                            cerrarSesion();
+
+                        } else {
+
+                            localStorage.clear();
+
+                            window.location.href =
+                                "dashboard.html";
+
+                        }
+
+                    }
+                );
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
